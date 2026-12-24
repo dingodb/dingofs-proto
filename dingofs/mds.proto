@@ -730,8 +730,11 @@ message Quota {
   int64 used_inodes = 4;
 
   string uuid = 9;
+  // Overall row version: bumped by config updates and usage flushes alike.
   uint64 version = 10;
   uint64 create_time_ns = 11;
+  // Config version: bumped only when max_bytes/max_inodes change.
+  uint64 config_version = 12;
 };
 
 message Usage {
